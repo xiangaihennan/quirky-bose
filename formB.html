@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>系统平台 B - 货物入库录入</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f7fa;
+      padding: 40px;
+      margin: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 750px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin: 0 auto;
+    }
+    h2 {
+      margin-top: 0;
+      color: #2f54eb;
+      border-bottom: 2px solid #f0f2f5;
+      padding-bottom: 12px;
+      font-size: 20px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-row {
+      display: flex;
+      gap: 16px;
+    }
+    .form-col {
+      flex: 1;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #444;
+    }
+    input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid #d9d9d9;
+      box-sizing: border-box;
+      outline: none;
+      font-size: 13px;
+      transition: all 0.3s;
+    }
+    input:focus {
+      border-color: #2f54eb;
+      box-shadow: 0 0 0 2px rgba(47,84,235,0.2);
+    }
+    .btn-submit {
+      background: #2f54eb;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: background 0.3s;
+      margin-top: 15px;
+    }
+    .btn-submit:hover {
+      background: #597ef7;
+    }
+
+    .el-select {
+      position: relative;
+      cursor: pointer;
+    }
+    .el-select input {
+      cursor: pointer;
+      background-color: #fff;
+    }
+    
+    .goods-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+    }
+    .goods-table th, .goods-table td {
+      border: 1px solid #f0f2f5;
+      padding: 8px;
+      font-size: 13px;
+    }
+    .goods-table th {
+      background: #fafafa;
+      text-align: left;
+      font-weight: 600;
+    }
+    .btn-add {
+      background: #fff;
+      color: #2f54eb;
+      border: 1px dashed #2f54eb;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      width: 100%;
+      transition: all 0.3s;
+      margin-bottom: 20px;
+    }
+    .btn-add:hover {
+      background: rgba(47,84,235,0.03);
+    }
+    
+    .tips {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #8c8c8c;
+      text-align: left;
+      line-height: 1.6;
+      background: #fafafa;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #f0f2f5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>系统 B：表单输入页（目标填充页）</h2>
+    <form id="test-form-b" onsubmit="alert('填充后的数据已成功提交！'); return false;">
+      
+      <div class="form-row">
+        <!-- 故意修改此处的 Label 为本地同义词库绝对没有的词，强行逼出 AI 兜底进行对齐测试 -->
+        <div class="form-col form-group">
+          <label>配送物流标记号</label>
+          <input type="text" placeholder="请输入标识码">
+        </div>
+        <div class="form-col form-group">
+          <label>日期</label>
+          <input type="date">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col form-group">
+          <label>经办人员</label>
+          <input type="text" placeholder="请输入经手人">
+        </div>
+        <div class="form-col form-group">
+          <label>地址</label>
+          <input type="text" placeholder="请输入详细交货地址">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col form-group">
+          <label>公司名称</label>
+          <input type="text" placeholder="请输入公司主体名称">
+        </div>
+        <div class="form-col form-group">
+          <label>手机号</label>
+          <input type="text" placeholder="请输入联系电话">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>危险化学品类别 (模拟 Element Plus Select 组件)</label>
+        <div class="el-select" id="simulated-el-select">
+          <input type="text" readonly placeholder="请选择类别" id="select-input-display">
+        </div>
+      </div>
+
+      <label>货物明细 (动态增行表格填充测试)</label>
+      <table class="goods-table">
+        <thead>
+          <tr>
+            <th>货物名</th>
+            <th>危化分类</th>
+            <th>数量</th>
+          </tr>
+        </thead>
+        <tbody id="goods-table-body">
+          <tr class="table-row">
+            <td><input type="text" placeholder="品名"></td>
+            <td><input type="text" placeholder="分类"></td>
+            <td><input type="text" placeholder="数量"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" class="btn-add" id="btn-add-goods-row">+ 添加货物信息 (驱动增行按钮)</button>
+
+      <button type="submit" class="btn-submit">提交数据</button>
+    </form>
+
+    <div class="tips">
+      <strong>高级测试说明：</strong><br/>
+      1. 体验<strong>「网页右侧悬浮助手」</strong>：点击页面右侧的蓝色渐变小标展开，在里面配置 mimo API Key。<br/>
+      2. 验证<strong>「AI 大模型兜底对齐」</strong>：点击“一键自动填充”。因为首栏 Label 为 <strong>“配送物流标记号”</strong>，本地字典绝对对齐失败，插件会发起 AI 对齐网络请求。分析成功后会自动回填并呈现<strong>绿色虚线高亮</strong>，同时自动缓存关系，下次再填即可秒开。
+    </div>
+  </div>
+
+  <script>
+    const elSelect = document.getElementById("simulated-el-select");
+    const selectDisplay = document.getElementById("select-input-display");
+
+    elSelect.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const existing = document.querySelector(".el-select-dropdown");
+      if (existing) {
+        existing.remove();
+        return;
+      }
+
+      const dropdown = document.createElement("div");
+      dropdown.className = "el-select-dropdown";
+      
+      const rect = elSelect.getBoundingClientRect();
+      dropdown.style.cssText = `
+        position: absolute;
+        top: ${rect.bottom + window.scrollY + 4}px;
+        left: ${rect.left + window.scrollX}px;
+        width: ${rect.width}px;
+        background: white;
+        border: 1px solid #e4e7ed;
+        border-radius: 4px;
+        box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1);
+        z-index: 2000;
+        padding: 6px 0;
+        font-size: 13px;
+        font-family: sans-serif;
+      `;
+
+      const options = ["第一类 爆炸品", "第二类 压缩气体", "第三类 易燃液体", "第四类 易燃固体"];
+      options.forEach(opt => {
+        const item = document.createElement("div");
+        item.className = "el-select-dropdown__item";
+        item.innerText = opt;
+        item.style.cssText = `
+          padding: 8px 20px;
+          cursor: pointer;
+          color: #606266;
+        `;
+        item.addEventListener("mouseenter", () => item.style.backgroundColor = "#f5f7fa");
+        item.addEventListener("mouseleave", () => item.style.backgroundColor = "transparent");
+        
+        item.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          selectDisplay.value = opt;
+          dropdown.remove();
+          selectDisplay.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        dropdown.appendChild(item);
+      });
+
+      document.body.appendChild(dropdown);
+    });
+
+    document.addEventListener("click", () => {
+      const dropdown = document.querySelector(".el-select-dropdown");
+      if (dropdown) dropdown.remove();
+    });
+
+    const addBtn = document.getElementById("btn-add-goods-row");
+    const tbody = document.getElementById("goods-table-body");
+    
+    addBtn.addEventListener("click", () => {
+      const newRow = document.createElement("tr");
+      newRow.className = "table-row";
+      newRow.innerHTML = `
+        <td><input type="text" placeholder="品名"></td>
+        <td><input type="text" placeholder="分类"></td>
+        <td><input type="text" placeholder="数量"></td>
+      `;
+      tbody.appendChild(newRow);
+    });
+  </script>
+</body>
+</html>

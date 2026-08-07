@@ -1,0 +1,17 @@
+{
+  "extName": {
+    "message": "FormPilot AI"
+  },
+  "extDescription": {
+    "message": "Cross-site smart form filler: learn fields, semantic mapping, and AI fallback fill."
+  },
+  "actionTitle": {
+    "message": "Open FormPilot AI"
+  },
+  "cmdFill": {
+    "message": "Auto-fill the current form"
+  },
+  "cmdUndo": {
+    "message": "Undo the last auto-fill"
+  }
+}

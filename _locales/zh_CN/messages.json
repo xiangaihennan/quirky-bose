@@ -1,0 +1,17 @@
+{
+  "extName": {
+    "message": "FormPilot AI"
+  },
+  "extDescription": {
+    "message": "跨网站智能表单填充助手：学习字段、语义对齐、AI 兜底填充。"
+  },
+  "actionTitle": {
+    "message": "打开 FormPilot AI"
+  },
+  "cmdFill": {
+    "message": "一键自动填充当前表单"
+  },
+  "cmdUndo": {
+    "message": "撤销最近一次自动填充"
+  }
+}

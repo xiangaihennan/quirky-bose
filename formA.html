@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>系统平台 A - 危化品入库登记</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f2f5;
+      padding: 40px;
+      margin: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 750px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin: 0 auto;
+    }
+    h2 {
+      margin-top: 0;
+      color: #1890ff;
+      border-bottom: 2px solid #f0f2f5;
+      padding-bottom: 12px;
+      font-size: 20px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-row {
+      display: flex;
+      gap: 16px;
+    }
+    .form-col {
+      flex: 1;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #444;
+    }
+    input[type="text"], input[type="date"], select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid #d9d9d9;
+      box-sizing: border-box;
+      outline: none;
+      font-size: 13px;
+      transition: all 0.3s;
+      background: white;
+    }
+    input:focus, select:focus {
+      border-color: #40a9ff;
+      box-shadow: 0 0 0 2px rgba(24,144,255,0.2);
+    }
+    /* 表格样式 */
+    .goods-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0 25px 0;
+    }
+    .goods-table th, .goods-table td {
+      border: 1px solid #f0f2f5;
+      padding: 10px;
+      font-size: 13px;
+    }
+    .goods-table th {
+      background: #fafafa;
+      text-align: left;
+      font-weight: 600;
+    }
+    .btn-submit {
+      background: #1890ff;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    .btn-submit:hover {
+      background: #40a9ff;
+    }
+    .tips {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #8c8c8c;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>系统 A：危化品入库表单（数据源）</h2>
+    <form id="test-form" onsubmit="alert('数据已提交！插件已自动捕获，已支持普通字段与多行货物表格提取！'); return false;">
+      
+      <div class="form-row">
+        <div class="form-col form-group">
+          <label>交易编号</label>
+          <input type="text" placeholder="如：TX9928198" value="TX9928198" required>
+        </div>
+        <div class="form-col form-group">
+          <label>入库日期</label>
+          <input type="date" value="2026-07-15" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col form-group">
+          <label>入库经办人</label>
+          <input type="text" placeholder="请输入经办人姓名" value="张三" required>
+        </div>
+        <div class="form-col form-group">
+          <label>入库详细地址</label>
+          <input type="text" placeholder="入库地址" value="山东省烟台市化工园区3号库" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col form-group">
+          <label>企业名称</label>
+          <input type="text" placeholder="企业全称" value="万华化学集团股份有限公司" required>
+        </div>
+        <div class="form-col form-group">
+          <label>经办人/法人电话</label>
+          <input type="text" placeholder="电话号码" value="13800138000" required>
+        </div>
+      </div>
+
+      <!-- 货物信息表格 -->
+      <label style="margin-top: 15px;">货物明细信息 (多行表格数据源)</label>
+      <table class="goods-table">
+        <thead>
+          <tr>
+            <th>品名</th>
+            <th>危险化学品类别</th>
+            <th>数量</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" placeholder="如：甲醇" value="甲醇"></td>
+            <td><input type="text" placeholder="如：易燃液体" value="第三类 易燃液体"></td>
+            <td><input type="text" placeholder="如：10吨" value="10吨"></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="如：乙醇" value="乙醇"></td>
+            <td><input type="text" placeholder="如：易燃液体" value="第三类 易燃液体"></td>
+            <td><input type="text" placeholder="如：5吨" value="5吨"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="submit" class="btn-submit">提交表单（插件会拦截捕获数据）</button>
+    </form>
+    <div class="tips">提示：填写上述表单并点击提交，插件即可完成数据捕获与合并。</div>
+  </div>
+</body>
+</html>

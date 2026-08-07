@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>FormPilot AI - 系统配置中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0c1117;
+      --bg-panel: #121a22;
+      --bg-elevated: #18222d;
+      --bg-input: #0e151c;
+      --border: rgba(148, 173, 194, 0.14);
+      --border-strong: rgba(148, 173, 194, 0.28);
+      --text: #e8eef4;
+      --text-muted: #8fa3b5;
+      --text-dim: #6b8094;
+      --accent: #3eb87a;
+      --accent-soft: rgba(62, 184, 122, 0.14);
+      --accent-border: rgba(62, 184, 122, 0.4);
+      --amber: #d4a017;
+      --font: "DM Sans", "Noto Sans SC", sans-serif;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 24px;
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(62, 184, 122, 0.1), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(212, 160, 23, 0.06), transparent 45%),
+        linear-gradient(165deg, #0e151c 0%, var(--bg-deep) 45%, #0a1016 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent 70%);
+      opacity: 0.85;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .logo-mark svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .header-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .header-text .tag {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .description {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: var(--bg-input);
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field-group input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .field-group input:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .switches {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .switch-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-elevated);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .switch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .switch-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .switch-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #2a3846;
+      transition: 0.2s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #c5d4e0;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: var(--accent);
+    }
+    input:checked + .slider:before {
+      transform: translateX(18px);
+      background-color: #07140e;
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 13px;
+      border-radius: var(--radius);
+      border: none;
+      font-size: 14px;
+      font-weight: 650;
+      font-family: inherit;
+      color: #07140e;
+      background: var(--accent);
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.12s;
+      margin-top: 8px;
+    }
+    .btn-save:hover { opacity: 0.92; }
+    .btn-save:active { transform: scale(0.99); }
+
+    .toast {
+      position: fixed;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-elevated);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font);
+      transition: bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+    }
+    .toast.show {
+      bottom: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="header-text">
+        <h1>配置中心</h1>
+        <div class="tag">FormPilot AI · OpenAI 兼容协议</div>
+      </div>
+    </div>
+
+    <p class="description">
+      配置大模型 API 后，即可启用画像清洗与缺失字段常识生成。支持 DeepSeek 及任意 OpenAI 兼容端点。
+    </p>
+
+    <div class="form-section">
+      <div class="field-group">
+        <label>API Base URL</label>
+        <input type="text" id="opt-base-url" placeholder="例如：https://api.deepseek.com/v1" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label>Model Name</label>
+        <input type="text" id="opt-model-name" placeholder="例如：deepseek-chat" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label>API Key / Token</label>
+        <input type="password" id="opt-api-key" placeholder="粘贴您的 API Key" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label>API 超时（秒）</label>
+        <input type="number" id="opt-timeout" min="5" max="120" step="1" placeholder="默认 30" autocomplete="off">
+      </div>
+
+      <div class="switches">
+        <div class="switch-group">
+          <div class="switch-info">
+            <div class="switch-title">AI 画像合并与清洗</div>
+            <div class="switch-desc">提交表单时自动清洗并合并简称 / 全称等重复值</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-merge-enable" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="switch-group">
+          <div class="switch-info">
+            <div class="switch-title">AI 对齐与生成式填充</div>
+            <div class="switch-desc">未匹配字段自动开启语义对齐与常识兜底填充</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-fallback-enable" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button class="btn-save" id="opt-save-btn" style="margin-top:0; flex:1;">保存配置</button>
+        <button class="btn-save" id="opt-test-btn" style="margin-top:0; flex:1; background:transparent; color:var(--accent); border:1px solid var(--accent-border);">测试连接</button>
+      </div>
+      <div id="opt-test-result" style="margin-top:10px; font-size:12px; line-height:1.5; min-height:18px; color:var(--text-muted);"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast-success">配置已保存</div>
+
+  <script src="options.js"></script>
+</body>
+</html>
